@@ -105,12 +105,19 @@
                   class="bg-white rounded-pill shadow-lg d-flex flex-row align-items-stretch overflow-hidden mx-auto w-100 w-md-75"
                 >
                   <input
-                    type="text"
+                    type="search"
                     class="form-control border-0 rounded-5 px-4 py-3"
+                    id="heroLocation"
                     placeholder="Your ZIP code or City. e.g. New York"
+                    aria-label="Search properties by location"
+                    autocomplete="off"
                   />
                 </div>
-                <button class="search rounded-5 px-5 py-md-3  fw-bold py-3">
+                <button
+                  class="search rounded-5 px-5 py-md-3 fw-bold py-3"
+                  id="heroSearch"
+                  type="button"
+                >
                   Search
                 </button>
               </div>
@@ -121,228 +128,439 @@
     </header>
 
     
-    <section class="container">
+    <section class="container" id="listings">
       <div
         class="d-flex flex-column flex-lg-row justify-content-between align-items-center my-4"
       >
         <h2 class="fw-bold text-sm-center text-center">Popular Properties</h2>
         <button
           class="col-12 col-sm-12 col-md-5 col-lg-3 btn-view-all rounded-5 px-5 py-3 fw-bold"
+          id="resetFilters"
+          type="button"
         >
           View all properties
         </button>
       </div>
-      <div id="propertyCarousel" class="carousel slide" data-bs-ride="false">
-        <div class="carousel-inner">
-          <div class="carousel-item active mb-3">
-            <div class="row g-4">
-              <div class="col-12 col-md-6 col-lg-4">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/card3.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,230,000</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
-                </div>
+
+      <!-- FILTERS -->
+      <div class="row g-3 property-filters">
+
+        <div class="col-12 col-md-6">
+          <label for="filterLocation" class="form-label small fw-bold mb-1">
+            Location
+          </label>
+          <input
+            type="search"
+            class="form-control rounded-pill px-4 py-2"
+            id="filterLocation"
+            placeholder="City or state, e.g. California"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="filterPrice" class="form-label small fw-bold mb-1">
+            Price range
+          </label>
+          <select class="form-select rounded-pill px-3 py-2" id="filterPrice">
+            <option value="any">Any price</option>
+            <option value="0-2000000">Under $2M</option>
+            <option value="2000000-4000000">$2M - $4M</option>
+            <option value="4000000-6000000">$4M - $6M</option>
+            <option value="6000000-">$6M and up</option>
+          </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <label for="filterType" class="form-label small fw-bold mb-1">
+            Property type
+          </label>
+          <select class="form-select rounded-pill px-3 py-2" id="filterType">
+            <option value="any">All types</option>
+            <option value="House">House</option>
+            <option value="Villa">Villa</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Penthouse">Penthouse</option>
+            <option value="Townhouse">Townhouse</option>
+          </select>
+        </div>
+
+      </div>
+
+      <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+
+      <div class="row g-4" id="propertyGrid">
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="5230000"
+            data-type="Villa"
+            data-location="California, USA"
+            data-search="5232 california fake, ave, 21bc california, usa villa"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/card3.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Villa in California, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Villa</span>
               </div>
-              <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/img_2.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,230,000</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$5,230,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  5232 California Fake, Ave, 21BC
+                </p>
+                <h5 class="fw-bold mb-3">California, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 2 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 2 baths</span>
                 </div>
-              </div>
-              <div class="col-12 col-lg-4 d-none d-lg-block">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/card2.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,230,000</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
-                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
               </div>
             </div>
           </div>
-          <div class="carousel-item active">
-            <div class="row g-4">
-              <div class="col-12 col-md-6 col-lg-4">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/img_4.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,230,000</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
-                </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="3150000"
+            data-type="House"
+            data-location="California, USA"
+            data-search="118 sunset boulevard, los angeles california, usa house"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_2.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="House in California, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">House</span>
               </div>
-              <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/img_5.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,230,000</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$3,150,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  118 Sunset Boulevard, Los Angeles
+                </p>
+                <h5 class="fw-bold mb-3">California, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 3 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 2 baths</span>
                 </div>
-              </div>
-              <div class="col-12 col-lg-4 d-none d-lg-block">
-                <div
-                  class="card h-100 shadow border-0 rounded-4 overflow-hidden"
-                >
-                  <img
-                    src="img/imggg1.webp"
-                    class="card-img-top property-img"
-                    style="height: 200px; object-fit: cover"
-                    alt="..." loading="lazy" decoding="async" />
-                  <div class="card-body">
-                    <h5 class="fw-bold text-primary">$5,404045</h5>
-                    <hr
-                      style="width: 30%; height: 4px; opacity: 1; color: black"
-                      class="mb-3"
-                    />
-                    <p class="card-text text-muted small mb-1">
-                      5232 California Fake, Ave, 21BC
-                    </p>
-                    <h5 class="fw-bold mb-3">California, USA</h5>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                      <span><i class="fa-solid fa-bed"></i> 2 beds</span>
-                      <span><i class="fa-solid fa-bath"></i> 2 baths</span>
-                    </div>
-                    <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
-                      See details
-                    </button>
-                  </div>
-                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
               </div>
             </div>
           </div>
-        </div>
-        <div class="d-flex justify-content-center gap-3 ">
-          <button
-            class="custom-prev btn-dark rounded-circle"
-            type="button"
-            data-bs-target="#propertyCarousel"
-            data-bs-slide="prev"
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="2480000"
+            data-type="Apartment"
+            data-location="California, USA"
+            data-search="45 palm grove, san diego california, usa apartment"
           >
-            <span
-              class="carousel-control-prev-icon"
-              aria-hidden="true"
-              style="width: 20px"
-            ></span>
-          </button>
-          <button
-            class="custom-next btn-dark rounded-circle"
-            type="button"
-            data-bs-target="#propertyCarousel"
-            data-bs-slide="next"
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/card2.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Apartment in California, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Apartment</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$2,480,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  45 Palm Grove, San Diego
+                </p>
+                <h5 class="fw-bold mb-3">California, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 2 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 2 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="7900000"
+            data-type="Penthouse"
+            data-location="New York, USA"
+            data-search="9 hudson yards, 41st floor new york, usa penthouse"
           >
-            <span
-              class="carousel-control-next-icon"
-              aria-hidden="true"
-              style="width: 20px"
-            ></span>
-          </button>
-        </div>
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_4.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Penthouse in New York, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Penthouse</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$7,900,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  9 Hudson Yards, 41st floor
+                </p>
+                <h5 class="fw-bold mb-3">New York, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 4 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 4 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="1275000"
+            data-type="Apartment"
+            data-location="New York, USA"
+            data-search="220 brooklyn ave, 3b new york, usa apartment"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_5.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Apartment in New York, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Apartment</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$1,275,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  220 Brooklyn Ave, 3B
+                </p>
+                <h5 class="fw-bold mb-3">New York, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 1 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 1 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="4045000"
+            data-type="Villa"
+            data-location="Miami, USA"
+            data-search="88 ocean drive miami, usa villa"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/imggg1.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Villa in Miami, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Villa</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$4,045,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  88 Ocean Drive
+                </p>
+                <h5 class="fw-bold mb-3">Miami, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 5 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 4 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="980000"
+            data-type="Townhouse"
+            data-location="Seattle, USA"
+            data-search="77 rainier street seattle, usa townhouse"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_1.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Townhouse in Seattle, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Townhouse</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$980,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  77 Rainier Street
+                </p>
+                <h5 class="fw-bold mb-3">Seattle, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 2 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 2 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="3600000"
+            data-type="House"
+            data-location="Chicago, USA"
+            data-search="12 lakeshore drive chicago, usa house"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_3.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="House in Chicago, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">House</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$3,600,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  12 Lakeshore Drive
+                </p>
+                <h5 class="fw-bold mb-3">Chicago, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 4 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 3 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-12 col-md-6 col-lg-4 property-item"
+            data-price="6450000"
+            data-type="Villa"
+            data-location="Austin, USA"
+            data-search="301 hill country road austin, usa villa"
+          >
+            <div class="card h-100 shadow border-0 rounded-4 overflow-hidden">
+              <div class="position-relative">
+                <img
+                  src="img/img_6.webp"
+                  class="card-img-top property-img"
+                  style="height: 200px; object-fit: cover"
+                  alt="Villa in Austin, USA"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="property-type">Villa</span>
+              </div>
+              <div class="card-body">
+                <h5 class="fw-bold text-primary">$6,450,000</h5>
+                <hr
+                  style="width: 30%; height: 4px; opacity: 1; color: black"
+                  class="mb-3"
+                />
+                <p class="card-text text-muted small mb-1">
+                  301 Hill Country Road
+                </p>
+                <h5 class="fw-bold mb-3">Austin, USA</h5>
+                <div class="d-flex justify-content-between border-top pt-3">
+                  <span><i class="fa-solid fa-bed"></i> 5 beds</span>
+                  <span><i class="fa-solid fa-bath"></i> 5 baths</span>
+                </div>
+                <button class="search py-2 rounded-5 w-100 mt-3 fw-bold">
+                  See details
+                </button>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="emptyState" hidden>
+        <h5 class="fw-bold mb-2">No properties match your search</h5>
+        <p class="text-muted small mb-3">
+          Try another city, widen the price range, or clear the filters.
+        </p>
+        <button class="search py-2 px-4 rounded-5 fw-bold" id="clearFilters" type="button">
+          Clear filters
+        </button>
       </div>
     </section>
 
@@ -891,5 +1109,6 @@
       AOS.init();
     </script>
     <script src="bootstrap.bundle.min.js"></script>
+    <script src="properties.js"></script>
   </body>
 </html>
