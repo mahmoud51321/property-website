@@ -301,3 +301,58 @@ flex-wrap: nowrap;
     color: white;
     transform: translateY(-5px);
 }
+
+/* =========================
+   PROPERTY SEARCH + FILTERS
+========================= */
+
+.property-filters {
+    margin-bottom: 1rem;
+}
+
+.property-filters .form-control,
+.property-filters .form-select {
+    border-color: #d5dedd;
+}
+
+.property-filters .form-control:focus,
+.property-filters .form-select:focus {
+    border-color: #005655;
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 85, 0.15);
+}
+
+.result-count {
+    font-size: 0.9rem;
+    color: #5b6b6a;
+    margin: 0 0 1rem;
+}
+
+.property-item.is-hidden {
+    display: none;
+}
+
+.property-type {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #005655;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.empty-state {
+    text-align: center;
+    border: 2px dashed #cfdbda;
+    border-radius: 1rem;
+    padding: 3rem 1.5rem;
+    background-color: #fff;
+}
+
+@media (max-width: 767px) {
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+}
